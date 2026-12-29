@@ -1,0 +1,16 @@
+name: reachability
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Probe target endpoints
+        shell: bash
+        run: |
+          set +e
+          for p in / /status /healthz /readyz /events; do
+            echo "===== $p ====="
+            curl -k -sS -i --max-time 15 "https://webhook.zomans.com$p"
+            echo
+          done
